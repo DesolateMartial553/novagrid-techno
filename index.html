@@ -138,6 +138,18 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
 @media(max-width:1100px) and (min-width:901px){.nav-wrap{gap:8px}nav ul{gap:9px}nav a{font-size:.8rem}.nav-right{gap:6px}.nav-cta{padding-inline:10px}.jump-btn{gap:6px;padding-inline:8px}}
 @media(max-width:900px){.jump-btn{display:none}}
 @media(max-width:700px){.footer-bottom{flex-wrap:wrap}}
+/* Tri-colour accents: orange acts, yellow flags, green confirms. Repeated items cycle through all three. */
+:root,[data-theme="dark"]{--g-fill:#3DDC84;--g-ink:#3DDC84;--g-on:#0B100E;--y-fill:#FFD21F;--y-ink:#FFD21F;--y-on:#0B100E;--o-fill:#FF6A1A;--o-ink:#FF6A1A;--o-on:#0B100E}
+[data-theme="light"]{--g-fill:#15803D;--g-ink:#15803D;--g-on:#FFFFFF;--y-fill:#FFD21F;--y-ink:#8A5A00;--y-on:#111412;--o-fill:#C2410C;--o-ink:#C2410C;--o-on:#FFFFFF}
+.service-card:nth-child(3n+1){--sc:var(--o-fill)}.service-card:nth-child(3n+2){--sc:var(--y-fill)}.service-card:nth-child(3n){--sc:var(--g-fill)}
+.service-card{border-top:3px solid var(--sc)}
+.service-card .phone-art span{border-color:var(--sc)}.service-card .map-art svg{color:var(--sc)}.service-card .url-art span{background:var(--sc)}
+.process-card .step-num{border-color:transparent}
+.process-card:nth-child(4n+1) .step-num,.process-card:nth-child(4n) .step-num{background:var(--o-fill);color:var(--o-on)}
+.process-card:nth-child(4n+2) .step-num{background:var(--y-fill);color:var(--y-on)}
+.process-card:nth-child(4n+3) .step-num{background:var(--g-fill);color:var(--g-on)}
+.package-card:nth-child(1){border-top:3px solid var(--y-fill)}.package-card:nth-child(2){border-top:3px solid var(--o-fill)}.package-card:nth-child(3){border-top:3px solid var(--g-fill)}
+.hero-stat:nth-child(1) strong{color:var(--o-ink)}.hero-stat:nth-child(2) strong{color:var(--y-ink)}.hero-stat:nth-child(3) strong{color:var(--g-ink)}
 </style>
 <noscript><style>.mobile-cta{display:none!important}.faq-a{grid-template-rows:1fr}.faq-q .plus{display:none}@media(max-width:900px){header{height:auto;position:relative}.nav-wrap{flex-wrap:wrap;padding-block:12px}nav{order:3;width:100%}nav ul{position:static;visibility:visible;transform:none;flex-direction:row;flex-wrap:wrap;padding:0;box-shadow:none;border:0;background:transparent}.menu-toggle,#themeToggle{display:none}}</style></noscript>
 </head>
