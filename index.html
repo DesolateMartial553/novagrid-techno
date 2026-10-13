@@ -863,7 +863,7 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
       };
       const isValid = (control) => control.id === 'enquiryEmail' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(control.value.trim()) : Boolean(control.value.trim());
       // Free key from web3forms.com (sent to the owner's email). While empty, the form falls back to opening the email app.
-      const WEB3FORMS_KEY = '';
+      const WEB3FORMS_KEY = 'dbaa8519-c4cc-4094-b47d-2ac10cf9f234';
       if (WEB3FORMS_KEY) {
         document.getElementById('submitBtn').textContent = 'Send my request';
         document.getElementById('formNote').firstChild.textContent = 'We reply to your email within 48 hours. ';
