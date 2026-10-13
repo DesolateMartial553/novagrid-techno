@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://desolatemartial553.github.io/novagrid-techno/sitemap.xml
+Sitemap: https://novagridtech.co.uk/sitemap.xml
