@@ -26,7 +26,8 @@
   try {
     let saved;
     try { saved = localStorage.getItem('ng-theme'); } catch (err) {}
-    const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    const systemLight = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches;
+    const theme = saved === 'light' || saved === 'dark' ? saved : (systemLight ? 'light' : 'dark');
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0B100E' : '#FFFFFF';
   } catch (err) {}
@@ -1047,6 +1048,18 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
       applyTheme(theme);
       try { localStorage.setItem('ng-theme', theme); } catch (err) {}
     });
+    // Follow the phone or computer's light/dark setting live, until the visitor picks a theme with the button.
+    const systemQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
+    if (systemQuery) {
+      const onSystemChange = (event) => {
+        let saved;
+        try { saved = localStorage.getItem('ng-theme'); } catch (err) {}
+        if (saved === 'light' || saved === 'dark') return;
+        applyTheme(event.matches ? 'light' : 'dark');
+      };
+      if (systemQuery.addEventListener) systemQuery.addEventListener('change', onSystemChange);
+      else if (systemQuery.addListener) systemQuery.addListener(onSystemChange);
+    }
   } catch (err) {
     console.error('Theme setup failed', err);
   }
