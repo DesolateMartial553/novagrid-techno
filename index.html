@@ -151,6 +151,53 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
 .process-card:nth-child(4n+3) .step-num{background:var(--g-fill);color:var(--g-on)}
 .package-card:nth-child(1){border-top:3px solid var(--y-fill)}.package-card:nth-child(2){border-top:3px solid var(--o-fill)}.package-card:nth-child(3){border-top:3px solid var(--g-fill)}
 .hero-stat:nth-child(1) strong{color:var(--o-ink)}.hero-stat:nth-child(2) strong{color:var(--y-ink)}.hero-stat:nth-child(3) strong{color:var(--g-ink)}
+
+/* === Maximalist PC-first layer =====================================
+   Desktop/pointer:fine gets cursor-driven effects (magnetic buttons,
+   hero spotlight, 3D card tilt, canvas blob). Touch/small screens never
+   load or run these — the original restrained mobile experience is
+   untouched. Everything here respects prefers-reduced-motion. */
+.hero-spotlight{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),color-mix(in srgb,var(--spark) 30%,transparent),transparent 65%)}
+.hero-tags{position:absolute;inset:0;z-index:-1;pointer-events:none;display:none}
+.hero-tag{position:absolute;display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px #0004;transform:rotate(var(--rot,0deg))}
+@media(min-width:1101px){
+  .hero-tags{display:block}
+  .hero-tag:nth-child(1){top:6%;left:1%}
+  .hero-tag:nth-child(2){top:2%;left:30%}
+  .hero-tag:nth-child(3){top:46%;left:-2%}
+  .hero-tag:nth-child(4){bottom:10%;left:4%}
+  .hero-tag:nth-child(5){bottom:2%;left:34%}
+  .hero-tag:nth-child(6){top:14%;right:1%}
+  .hero-tag:nth-child(7){bottom:16%;right:0%}
+}
+@media(hover:hover) and (pointer:fine){
+  .hero:hover .hero-spotlight{opacity:1;transition:opacity .4s}
+  .btn-primary{transition:transform .15s cubic-bezier(.34,1.56,.64,1),background-color .2s,border-color .2s}
+  .work-card .browser-frame,.hero-visual>.browser-frame{transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateZ(0);will-change:transform}
+  .work-card:not(:hover) .browser-frame,.hero-visual:not(:hover)>.browser-frame{transition:transform .5s ease-out}
+}
+#heroBlob{position:absolute;inset:-100px -100px auto auto;width:680px;height:680px;z-index:-1;pointer-events:none;opacity:.6}
+[data-theme="light"] #heroBlob{opacity:.32}
+.hero-visual.has-blob::after{opacity:0}
+@media(max-width:1100px){#heroBlob,.hero-spotlight{display:none}}
+.package-card.featured .package-tag{transform:rotate(-3deg);box-shadow:0 6px 16px #0004}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.package-card.featured:hover .package-tag{animation:sticker-wiggle .45s ease}}
+@keyframes sticker-wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-tag{animation:tag-drift 7s ease-in-out infinite;animation-delay:var(--delay,0s)}
+  @keyframes tag-drift{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-12px) rotate(var(--rot,0deg))}}
+  .service-card:nth-child(1) .swatches i{animation:swatch-pulse 3.2s ease-in-out infinite}
+  .service-card:nth-child(1) .swatches i:nth-child(1){animation-delay:0s}
+  .service-card:nth-child(1) .swatches i:nth-child(2){animation-delay:.3s}
+  .service-card:nth-child(1) .swatches i:nth-child(3){animation-delay:.6s}
+  @keyframes swatch-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+  .service-card:nth-child(2) .phone-art i{animation:typing-fade 1.5s ease-in-out infinite}
+  .service-card:nth-child(2) .phone-art i:nth-child(1){animation-delay:0s}
+  .service-card:nth-child(2) .phone-art i:nth-child(2){animation-delay:.25s}
+  .service-card:nth-child(2) .phone-art i:nth-child(3){animation-delay:.5s}
+  @keyframes typing-fade{0%,100%{opacity:.35}50%{opacity:1}}
+  .service-card:nth-child(6) .url-art span{animation:status-pulse 2.4s ease-out infinite}
+}
 </style>
 <noscript><style>.mobile-cta{display:none!important}.faq-a{grid-template-rows:1fr}.faq-q .plus{display:none}@media(max-width:900px){header{height:auto;position:relative}.nav-wrap{flex-wrap:wrap;padding-block:12px}nav{order:3;width:100%}nav ul{position:static;visibility:visible;transform:none;flex-direction:row;flex-wrap:wrap;padding:0;box-shadow:none;border:0;background:transparent}.menu-toggle,#themeToggle{display:none}}</style></noscript>
 </head>
@@ -176,6 +223,16 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
 <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
 <main id="content">
 <section class="hero" id="top">
+  <div class="hero-spotlight" aria-hidden="true"></div>
+  <div class="hero-tags" aria-hidden="true">
+    <span class="hero-tag" style="--rot:-6deg;--delay:0s">Hand-coded</span>
+    <span class="hero-tag" style="--rot:4deg;--delay:.6s">Mobile-first</span>
+    <span class="hero-tag" style="--rot:-3deg;--delay:1.2s">£0 mockup</span>
+    <span class="hero-tag" style="--rot:5deg;--delay:1.8s">HTML · CSS · JS</span>
+    <span class="hero-tag" style="--rot:-5deg;--delay:2.4s">No page builder</span>
+    <span class="hero-tag" style="--rot:3deg;--delay:.3s">1–2 wks</span>
+    <span class="hero-tag" style="--rot:-4deg;--delay:1.5s">Real Lighthouse scores</span>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="status-line"><span class="status-dot" aria-hidden="true"></span>Booking free mockups · Northfield, Birmingham</p>
@@ -189,6 +246,7 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
       </div>
     </div>
     <figure class="hero-visual">
+      <canvas id="heroBlob" aria-hidden="true" width="680" height="680"></canvas>
       <div class="browser-frame">
         <span class="readout" id="heroSpeed">Speed 95/100 · mobile</span>
         <span class="readout readout-build">Hand-coded · no page builder</span>
@@ -1520,6 +1578,122 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
     }
   } catch (err) {
     console.error('Mobile contact bar setup failed', err);
+  }
+
+  // === Maximalist PC-first layer ===
+  // Every effect below only runs for a fine pointer (mouse/trackpad) with
+  // motion allowed, and bails out cleanly on touch devices or reduced
+  // motion — the mobile experience above is never affected.
+  try {
+    const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
+    const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (fine.matches) {
+
+      // Hero spotlight + 3D tilt on the hero screenshot, driven by the cursor
+      const hero = document.querySelector('.hero');
+      const heroVisual = document.querySelector('.hero-visual');
+      const heroFrame = heroVisual?.querySelector('.browser-frame');
+      if (hero && heroVisual && heroFrame) {
+        hero.addEventListener('mousemove', (e) => {
+          const r = hero.getBoundingClientRect();
+          hero.style.setProperty('--sx', `${e.clientX - r.left}px`);
+          hero.style.setProperty('--sy', `${e.clientY - r.top}px`);
+          const vr = heroVisual.getBoundingClientRect();
+          const px = (e.clientX - vr.left) / vr.width - 0.5;
+          const py = (e.clientY - vr.top) / vr.height - 0.5;
+          heroFrame.style.setProperty('--ty', `${px * 10}deg`);
+          heroFrame.style.setProperty('--tx', `${py * -10}deg`);
+        });
+        hero.addEventListener('mouseleave', () => {
+          heroFrame.style.setProperty('--tx', '0deg');
+          heroFrame.style.setProperty('--ty', '0deg');
+        });
+      }
+
+      // 3D tilt on each work-card screenshot
+      document.querySelectorAll('.work-card .browser-frame').forEach((frame) => {
+        frame.addEventListener('mousemove', (e) => {
+          const r = frame.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          frame.style.setProperty('--ty', `${px * 8}deg`);
+          frame.style.setProperty('--tx', `${py * -8}deg`);
+          frame.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          frame.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+        frame.addEventListener('mouseleave', () => {
+          frame.style.setProperty('--tx', '0deg');
+          frame.style.setProperty('--ty', '0deg');
+        });
+      });
+
+      // Magnetic pull on primary buttons
+      document.querySelectorAll('.btn-primary').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const mx = e.clientX - (r.left + r.width / 2);
+          const my = e.clientY - (r.top + r.height / 2);
+          btn.style.transform = `translate(${mx * 0.25}px, ${my * 0.35}px)`;
+        });
+        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+      });
+    }
+  } catch (err) {
+    console.error('Cursor-driven effects setup failed', err);
+  }
+
+  try {
+    const canvas = document.getElementById('heroBlob');
+    const heroVisual = document.querySelector('.hero-visual');
+    const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
+    const wideEnough = window.matchMedia('(min-width:1101px)');
+    const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (canvas && heroVisual && fine.matches && wideEnough.matches) {
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = 680;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.scale(dpr, dpr);
+      heroVisual.classList.add('has-blob');
+
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue('--accent').trim() || '#FF6A1A';
+      const spark = styles.getPropertyValue('--spark').trim() || '#FFD21F';
+      const good = styles.getPropertyValue('--good').trim() || '#3DDC84';
+      const blobs = [
+        {x: 0.3, y: 0.3, r: 230, color: spark, dx: 0.00025, dy: 0.00019, t: 0},
+        {x: 0.6, y: 0.55, r: 200, color: accent, dx: -0.0002, dy: 0.00026, t: 2},
+        {x: 0.45, y: 0.7, r: 180, color: good, dx: 0.00017, dy: -0.00022, t: 4},
+      ];
+
+      let frameId;
+      const draw = (time) => {
+        ctx.clearRect(0, 0, size, size);
+        blobs.forEach((b) => {
+          const t = time / 1000 + b.t;
+          const x = (b.x + Math.sin(t * 0.4) * 0.08) * size;
+          const y = (b.y + Math.cos(t * 0.33) * 0.08) * size;
+          const grad = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+          grad.addColorStop(0, `${b.color}33`);
+          grad.addColorStop(1, `${b.color}00`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(x, y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        if (motionOK.matches) frameId = requestAnimationFrame(draw);
+      };
+      draw(0);
+      if (!motionOK.matches) ctx.filter = 'none';
+
+      motionOK.addEventListener('change', (e) => {
+        if (e.matches) { draw(performance.now()); }
+        else if (frameId) { cancelAnimationFrame(frameId); }
+      });
+    }
+  } catch (err) {
+    console.error('Hero canvas blob setup failed', err);
   }
 </script>
 <script type="application/ld+json">
