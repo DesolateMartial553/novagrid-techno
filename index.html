@@ -151,6 +151,51 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
 .process-card:nth-child(4n+3) .step-num{background:var(--g-fill);color:var(--g-on)}
 .package-card:nth-child(1){border-top:3px solid var(--y-fill)}.package-card:nth-child(2){border-top:3px solid var(--o-fill)}.package-card:nth-child(3){border-top:3px solid var(--g-fill)}
 .hero-stat:nth-child(1) strong{color:var(--o-ink)}.hero-stat:nth-child(2) strong{color:var(--y-ink)}.hero-stat:nth-child(3) strong{color:var(--g-ink)}
+
+/* === Reasonable polish layer =======================================
+   Low-risk, mobile-first touches: real press feedback, a grain
+   texture, bigger work imagery, staggered reveals, count-up numbers,
+   animated form steps, and a checkmark on success. Nothing here needs
+   a fine pointer — it all works the same on a phone. */
+
+/* Subtle grain texture, fixed to the viewport so it never scrolls or repaints */
+body::before{content:'';position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme="light"] body::before{opacity:.02}
+
+/* Real press feedback: every interactive control gets a tactile press, not just hover */
+.btn,.icon-btn,.jump-btn,.tool-scroll button,.choice-card span,.work-link,.case-open,.faq-q,.package-bottom .btn{transition:transform .1s ease-out}
+.btn:active,.icon-btn:active,.jump-btn:active,.tool-scroll button:active,.choice-card:active span,.work-link:active,.case-open:active,.faq-q:active{transform:scale(.96)}
+
+/* Bigger, bolder work imagery — fewer columns, each screenshot reads with more confidence */
+.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Staggered grid reveals: same animation-timeline mechanism, offset per column so a row cascades instead of arriving as a block */
+@supports(animation-timeline:view()){
+  .work-grid .work-card:nth-child(2n){animation-range:entry 4% cover 29%}
+  .services-bento .service-card:nth-child(3n+2){animation-range:entry 4% cover 29%}
+  .services-bento .service-card:nth-child(3n){animation-range:entry 8% cover 33%}
+  .packages-grid .package-card:nth-child(2){animation-range:entry 4% cover 29%}
+  .packages-grid .package-card:nth-child(3){animation-range:entry 8% cover 33%}
+  .process-grid .process-card:nth-child(2){animation-range:entry 4% cover 29%}
+  .process-grid .process-card:nth-child(3){animation-range:entry 8% cover 33%}
+  .process-grid .process-card:nth-child(4){animation-range:entry 12% cover 37%}
+}
+
+/* Smooth progress-bar fill between enquiry-form steps */
+.progress-bar span{transition:background-color .25s ease}
+
+/* Checkmark draw-on for a real "done" moment when the enquiry sends successfully */
+.conf-check{display:none;width:52px;height:52px;margin-bottom:14px}
+.enquiry-confirmation.is-sent .conf-check{display:block}
+.conf-check circle{fill:none;stroke:var(--good);stroke-width:2}
+.conf-check path{fill:none;stroke:var(--good);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){
+  .enquiry-confirmation.is-sent .conf-check circle{stroke-dasharray:132;stroke-dashoffset:132;animation:draw-circle .5s ease-out forwards}
+  .enquiry-confirmation.is-sent .conf-check path{stroke-dasharray:28;stroke-dashoffset:28;animation:draw-check .3s .4s ease-out forwards}
+  @keyframes draw-circle{to{stroke-dashoffset:0}}
+  @keyframes draw-check{to{stroke-dashoffset:0}}
+}
+@media(prefers-reduced-motion:reduce){.conf-check circle,.conf-check path{stroke-dashoffset:0}}
 </style>
 <noscript><style>.mobile-cta{display:none!important}.faq-a{grid-template-rows:1fr}.faq-q .plus{display:none}@media(max-width:900px){header{height:auto;position:relative}.nav-wrap{flex-wrap:wrap;padding-block:12px}nav{order:3;width:100%}nav ul{position:static;visibility:visible;transform:none;flex-direction:row;flex-wrap:wrap;padding:0;box-shadow:none;border:0;background:transparent}.menu-toggle,#themeToggle{display:none}}</style></noscript>
 </head>
@@ -389,7 +434,7 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
         <p class="form-note step-field" id="formNote">This opens your email app with your request ready to send. <a class="text-link" href="privacy.html">Privacy policy</a></p>
         <div class="step-actions"><button type="button" class="btn btn-outline" data-back>Back</button><button type="submit" class="btn btn-primary" id="submitBtn">Open email to send</button></div>
       </fieldset>
-      <div id="enquiryConfirmation" class="enquiry-confirmation" role="status" hidden><h3 tabindex="-1" id="confTitle">Nearly done — check your email app</h3><p id="confText">We've opened your email app with your request filled in. Press send and your request is on its way.</p><div id="confFallback"><p>Email app didn't open?</p><button type="button" class="btn btn-outline" id="copyRequest">Copy request</button> <a href="mailto:novagridtechno@gmail.com">novagridtechno@gmail.com</a></div><div><button type="button" class="btn btn-outline" id="startAgain">Start again</button></div></div>
+      <div id="enquiryConfirmation" class="enquiry-confirmation" role="status" hidden><svg class="conf-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21"/><path d="M16 27l7 7 13-14"/></svg><h3 tabindex="-1" id="confTitle">Nearly done — check your email app</h3><p id="confText">We've opened your email app with your request filled in. Press send and your request is on its way.</p><div id="confFallback"><p>Email app didn't open?</p><button type="button" class="btn btn-outline" id="copyRequest">Copy request</button> <a href="mailto:novagridtechno@gmail.com">novagridtechno@gmail.com</a></div><div><button type="button" class="btn btn-outline" id="startAgain">Start again</button></div></div>
     </form>
   </div>
 </section>
@@ -889,12 +934,23 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
         document.getElementById(errorId).textContent = '';
         steps[step - 1].removeAttribute('aria-invalid');
       };
+      const stepMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const showStep = (number, focus = true) => {
         currentStep = number;
-        steps.forEach((step, index) => { step.hidden = index + 1 !== number; });
-        progressText.textContent = `Step ${number} of 3`;
-        segments.forEach((segment, index) => segment.classList.toggle('active', index < number));
-        if (focus) steps[number - 1].querySelector('legend').focus({preventScroll: true});
+        const apply = () => {
+          steps.forEach((step, index) => { step.hidden = index + 1 !== number; });
+          progressText.textContent = `Step ${number} of 3`;
+          segments.forEach((segment, index) => segment.classList.toggle('active', index < number));
+          if (focus) steps[number - 1].querySelector('legend').focus({preventScroll: true});
+        };
+        if (!stepMotion.matches && typeof document.startViewTransition === 'function') {
+          try {
+            const transition = document.startViewTransition(apply);
+            [transition.ready, transition.finished, transition.updateCallbackDone].forEach(p => p?.catch(() => {}));
+            return;
+          } catch (err) { console.error('Form step transition failed', err); }
+        }
+        apply();
       };
       const validateStep = (number) => {
         if (number === 1) {
@@ -981,6 +1037,7 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
             ? `Thanks ${value('name')}. We'll reply to ${email} within 48 hours with your free mockup.`
             : "We've opened your email app with your request filled in. Press send and your request is on its way.";
           document.getElementById('confFallback').hidden = sent;
+          confirmation.classList.toggle('is-sent', sent);
           confirmation.hidden = false;
           confirmation.querySelector('h3').focus({preventScroll: true});
         };
@@ -1024,6 +1081,7 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
         document.getElementById('copyRequest').textContent = 'Copy request';
         requestText = '';
         confirmation.hidden = true;
+        confirmation.classList.remove('is-sent');
         progress.hidden = false;
         showStep(1);
       });
@@ -1520,6 +1578,55 @@ footer{padding:42px 0 24px;background:var(--surface);border-top:1px solid var(--
     }
   } catch (err) {
     console.error('Mobile contact bar setup failed', err);
+  }
+
+  try {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window) {
+      const runCount = (textEl, target, suffix, duration) => {
+        if (motion.matches) { textEl.textContent = `${target}${suffix}`; return; }
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          textEl.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      // Hero stat "8" counts up once it scrolls into view
+      const heroStat = document.querySelector('.hero-stat strong');
+      if (heroStat && /^\d+$/.test(heroStat.textContent.trim())) {
+        const target = Number(heroStat.textContent.trim());
+        const heroObs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { runCount(heroStat, target, '', 900); observer.unobserve(entry.target); }
+          });
+        }, {threshold: 0.6});
+        heroObs.observe(heroStat);
+      }
+
+      // Each work card's Lighthouse scores count up from 0 the first time the card is in view
+      document.querySelectorAll('.work-scores').forEach((block) => {
+        const scoreObs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            block.querySelectorAll('.readouts dd').forEach((dd) => {
+              const text = dd.lastChild;
+              if (!text || text.nodeType !== Node.TEXT_NODE) return;
+              const match = text.textContent.match(/(\d+)(\/\d+)/);
+              if (!match) return;
+              runCount(text, Number(match[1]), match[2], 700);
+            });
+            observer.unobserve(entry.target);
+          });
+        }, {threshold: 0.3});
+        scoreObs.observe(block);
+      });
+    }
+  } catch (err) {
+    console.error('Count-up numbers setup failed', err);
   }
 </script>
 <script type="application/ld+json">
