@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-izXGW/8eQJzN0P5ytCJboLSVoGYIoD9HTsTntaf2pcA=' 'sha256-9dGwWBlnhcE2dJ6UU2eFcKremDIFKdsQKcZYYz08oS8='; style-src 'self' 'sha256-FCeQAaiehZTyuq4jXmnw7dMHUGBc5zWIMNltWQSD9oY=' 'sha256-tzyPhM+qmYgj4WYAFu7m0B4KtDdxssVkfsxzBtpOWlg='; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-izXGW/8eQJzN0P5ytCJboLSVoGYIoD9HTsTntaf2pcA=' 'sha256-9dGwWBlnhcE2dJ6UU2eFcKremDIFKdsQKcZYYz08oS8='; style-src 'self' 'sha256-6a1vLejf7QKi6jbxyOYzOzm7/MSgtxjc7D0SUGjkoKs=' 'sha256-tzyPhM+qmYgj4WYAFu7m0B4KtDdxssVkfsxzBtpOWlg='; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
 <!--
   Vendored libraries (loaded from ./vendor/, CSP stays 'self'; no CDN at runtime)
   - three.js 0.160.1        MIT            vendor/three.min.js
@@ -216,8 +216,8 @@ html.has-cursor :is(input,textarea,select){cursor:auto}
 .result-head{position:relative}
 .result-kicker{color:var(--night-muted);font-size:.64rem;letter-spacing:.1em}
 .result-head h3{font-size:1.55rem;font-weight:500;letter-spacing:-.02em;margin-top:7px}
-.phone-stage{position:relative;width:128px;height:256px;margin:10px auto 8px}
-.phone{position:absolute;left:50%;top:50%;translate:-50% -50%;width:150px;aspect-ratio:9/19.5;border:5px solid #000000;border-radius:24px;overflow:hidden;background:#000000;box-shadow:0 1px 0 rgba(21,21,21,.14) inset,0 18px 30px -18px rgba(0,0,0,.7);transition:opacity .5s var(--ease)}
+.phone-stage{--pw:126px;position:relative;width:var(--pw);height:calc(var(--pw) * 2.1667);margin:10px auto 10px}
+.phone{position:absolute;inset:0;width:100%;height:100%;border:5px solid #000000;border-radius:24px;overflow:hidden;background:#000000;box-shadow:0 1px 0 rgba(21,21,21,.14) inset,0 18px 30px -18px rgba(0,0,0,.7);transition:opacity .5s var(--ease)}
 .phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s var(--ease)}
 .phone img.is-on{opacity:1}
 #phoneCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease)}
@@ -254,6 +254,7 @@ html.has-cursor :is(input,textarea,select){cursor:auto}
 
 /* ---------- Work ---------- */
 .work-pin{position:relative}
+.work-section.is-horiz .work-viewport{width:100%;margin:0}
 .work-track{display:grid;gap:clamp(52px,7vw,84px);margin-top:clamp(44px,5vw,64px)}
 .work-panel{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,4vw,64px);align-items:center;min-width:0}
 .work-panel:nth-child(even) .work-copy{order:2}
@@ -412,7 +413,8 @@ details[open] summary .ic::after{rotate:0deg;opacity:0}
 @media (max-width:1023px){
   .flow{grid-template-columns:1fr;gap:0;align-items:stretch}
   .flow-col .col-label{margin-bottom:12px}
-  .tiles{grid-template-columns:none;display:flex;overflow-x:auto;gap:8px;padding:3px 3px 10px;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  .tiles{grid-template-columns:none;display:flex;overflow-x:auto;gap:8px;padding:3px 3px 10px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;mask-image:linear-gradient(90deg,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  .tiles::-webkit-scrollbar{display:none}
   .tile{flex:none;width:auto;height:44px;flex-direction:row;gap:8px;padding:0 16px;border-radius:999px;scroll-snap-align:start;font-size:.84rem}
   .tile svg{width:18px;height:18px}
   .flow-link.one{display:none}
@@ -466,7 +468,7 @@ details[open] summary .ic::after{rotate:0deg;opacity:0}
   .step-actions .btn{width:100%}
   .foot-top{flex-direction:column}
   .foot-bottom{flex-direction:column;gap:6px}
-  .phone-stage{width:120px;height:240px}
+  .phone-stage{--pw:112px}
 }
 @media (max-width:420px){
   .head-cta{padding:0 13px;font-size:.78rem}
@@ -689,7 +691,7 @@ details[open] summary .ic::after{rotate:0deg;opacity:0}
   </div>
 
   <div class="work-pin" id="workPin">
-    <div class="work-viewport">
+    <div class="work-viewport wrap">
       <div class="work-track" id="workTrack">
         <article class="work-panel" data-slug="little-italy-menswear" data-panel="0">
           <span class="work-num" aria-hidden="true">01</span>
